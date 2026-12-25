@@ -9,7 +9,7 @@ function notice(message,busy=false,retry=false){
  $('retry').hidden=!retry
 }
 async function getData(file){
- const r=await fetch(file,{credentials:'omit',referrerPolicy:'no-referrer'})
+ const r=await fetch(file+'?edition=2027',{credentials:'omit',referrerPolicy:'no-referrer'})
  if(!r.ok) throw Error('Unavailable')
  const v=new Uint8Array(await r.arrayBuffer())
  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:v.slice(0,12),additionalData:encoding.encode(file)},key,v.subarray(12)))
@@ -92,7 +92,7 @@ async function show(n){
   $('spoken').textContent=caption
   document.title='Slide '+n+' · The Cold War and Vietnam | Term 3'
   const ending='#'+token+(n===1?'':'.'+n)
-  if(location.hash!==ending)history.replaceState(null,'',ending)
+  history.replaceState(null,'','?edition=2027'+ending)
   $('viewer').hidden=false
   notice('')
   if(n%guide.step===0&&n<guide.slides.length&&!navigator.connection?.saveData)group(index+1).catch(()=>{})
@@ -139,7 +139,8 @@ async function openLink(){
   guide=JSON.parse(new TextDecoder().decode(await getData('guide.bin')))
   for(const [n,label]of guide.chapters)$('jump').add(new Option(label,n))
   $('total').textContent=guide.slides.length
-  const initial=Number(match[2])||1
+  const requested=Number(match[2])||1
+  const initial=location.search.includes('edition=2027')?requested:(guide.legacy[requested]||requested)
   await show(initial<=guide.slides.length?initial:1)
  }catch(e){
   if(e.name==='OperationError')notice(incomplete)
