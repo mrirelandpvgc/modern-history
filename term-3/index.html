@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1c23">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' blob:; img-src blob: data:; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>Term 3 slides | Year 11 Modern History 2027</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 Arial,sans-serif;color:#f8fafb;background:#091a21;--accent:#ffbd75;--border:#385360;color-scheme:dark}
+body,h1,figure,p{margin:0}
+[hidden]{display:none!important}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center}
+main{width:min(100% - 40px, calc((100dvh - 158px)*16/9),1600px);margin:auto;min-width:min(94vw,450px);padding:12px 0}
+header,footer,form{display:flex;align-items:center;gap:12px}
+header{margin-bottom:15px;justify-content:space-between}
+header p{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(17px,1.8vw,23px);line-height:1.2;margin-top:3px}
+button,select,input{font:inherit;background:#152d37;border:1px solid var(--border);color:inherit;border-radius:7px;min-height:42px;padding:8px 13px}
+button,select,summary{cursor:pointer}
+button{font-weight:bold;white-space:nowrap;font-size:15px}
+select{max-width:45%;min-width:0;text-overflow:ellipsis;font-size:15px}
+button:not(:disabled):hover,select:hover{background:#234653}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+figure{width:100%;aspect-ratio:16/9;position:relative;touch-action:pan-y pinch-zoom;box-shadow:0 8px 28px #0003;background:#112932}
+img{width:100%;height:100%;display:block}
+#sources a{position:absolute}
+#sources a:hover,#sources a:focus-visible{outline:3px solid #ffb35d;outline-offset:-3px;background:#ffe4a917}
+footer{margin-top:16px;justify-content:space-between;font-size:15px;color:#e3edf0}
+form{gap:8px}
+input{width:3.7em;padding:6px 4px;text-align:center;font-weight:bold;background:#061419;font-variant-numeric:tabular-nums}
+#next{background:var(--accent);color:#142832;border-color:var(--accent)}
+#next:not(:disabled):hover{background:#ffd094}
+.actions{margin-left:auto;display:flex;gap:9px}
+#status{padding:22px;text-align:center;max-width:36rem}
+#status button{margin-top:12px}
+#status.busy{position:fixed;top:0;left:50%;transform:translateX(-50%);background:#061419;padding:7px 16px;z-index:3;border-radius:0 0 8px 8px}
+dialog{width:min(630px,94vw);max-height:85dvh;border:1px solid var(--border);border-radius:10px;padding:0 24px 24px;color:#112e37;background:#f8faf8;line-height:1.6;font-size:17px}
+dialog::backdrop{background:#000a}
+dialog header{position:sticky;top:0;background:inherit;border-bottom:1px solid #adc1c7;padding:12px 0}
+dialog button{color:white}
+dialog h2{font-size:21px;line-height:1.25;margin:0}
+dialog p{margin:14px 0;white-space:pre-line;overflow-wrap:anywhere}
+dialog a{color:#075e74}
+#spoken{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:fullscreen main{width:min(100vw,calc((100dvh - 66px)*16/9));padding:0}
+:fullscreen main>header{display:none}
+:fullscreen footer{margin:10px 8px 0}
+@media(max-width:780px){
+ main{width:96%;min-width:0}
+ main>header{align-items:stretch;flex-direction:column;gap:12px;margin:0 5px 14px}
+ select{max-width:100%;width:100%;font-size:16px}
+ footer{flex-wrap:wrap;justify-content:center;gap:8px}
+ footer button{padding:7px 10px}
+ .actions{justify-content:center;margin-left:0}
+ input{font-size:16px}
+}
+@media(max-width:540px){.actions{width:100%}main{margin-top:5vh}footer{gap:10px}form{gap:5px}.word{display:none}}
+@media(max-height:540px) and (orientation:landscape){
+ main,:fullscreen main{width:min(100vw,calc((100dvh - 53px)*16/9));padding:0;margin:auto}
+ main>header{display:none}footer,:fullscreen footer{margin:7px auto 0;justify-content:center;gap:6px;flex-wrap:nowrap}
+ form{gap:4px}.actions{width:auto;margin:0;gap:6px}button,input{min-height:36px;padding:5px 8px;font-size:14px}.word{display:none}#wide{display:none}
+}
+@media(max-width:350px){footer button{padding:5px 8px}form{font-size:14px}}
+</style>
+</head>
+<body>
+<noscript>Enable JavaScript to open these slides.</noscript>
+<div id="status" role="status"><p id="message">Opening the presentation…</p><button hidden id="retry">Try again</button></div>
+<main hidden id="viewer">
+<header>
+<div><p>Year 11 Modern History &nbsp; / &nbsp; Term 3</p><h1>The Cold War and Vietnam</h1></div>
+<select id="jump" aria-label="Go to a week or lesson"></select>
+</header>
+<figure id="stage" aria-label="Presentation slide">
+<img id="slide" draggable="false" alt="">
+<div id="sources"></div>
+</figure>
+<footer>
+<button id="back" aria-label="Previous slide">← <span class="word">Previous</span></button>
+<form id="go">
+<label for="number">Slide</label><input id="number" type="text" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{1,3}" required aria-label="Slide number" enterkeyhint="go"><span>of <span id="total"></span></span>
+</form>
+<button id="next" aria-label="Next slide"><span class="word">Next</span> →</button>
+<div class="actions">
+<button id="read" aria-haspopup="dialog">Slide text</button>
+<button id="wide" hidden>Full screen</button>
+</div>
+</footer>
+<span id="spoken" role="status"></span>
+</main>
+<dialog id="transcript" aria-labelledby="textTitle">
+<header><h2 id="textTitle">Slide text</h2><button id="close">Close</button></header>
+<section id="body"></section>
+</dialog>
+<script src="view.js"></script>
+</body>
+</html>
