@@ -9,7 +9,7 @@ function notice(message,busy=false,retry=false){
  $('retry').hidden=!retry
 }
 async function getData(file){
- const r=await fetch(file+'?edition=2027',{credentials:'omit',referrerPolicy:'no-referrer'})
+ const r=await fetch(file+'?edition=2027-skills',{credentials:'omit',referrerPolicy:'no-referrer'})
  if(!r.ok) throw Error('Unavailable')
  const v=new Uint8Array(await r.arrayBuffer())
  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:v.slice(0,12),additionalData:encoding.encode(file)},key,v.subarray(12)))
